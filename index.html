@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e38">
+<title>中信兄弟球員資料庫｜2025–2026</title>
+<style>
+:root{--navy:#101e38;--yellow:#f4c430;--paper:#f4f6f9;--ink:#152033;--muted:#68758a;--line:#e4e9f0;--white:#fff;--green:#257146;--amber:#886100}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}.hero{padding:38px max(22px,calc((100vw - 1200px)/2));background:linear-gradient(115deg,#0e1c35 0 72%,#26354f 72%);color:#fff;border-bottom:5px solid var(--yellow)}.eyebrow{font-size:12px;letter-spacing:.16em;color:#f7d96c;font-weight:800}.hero h1{font-size:clamp(27px,4vw,42px);margin:10px 0}.hero p{margin:0;color:#dce3ee;line-height:1.65}.wrap{max-width:1200px;margin:22px auto;padding:0 18px}.toolbar,.panel,.stats-card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #1827430a}.toolbar{padding:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.group{display:flex;gap:6px}.button,.select,input{font:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 12px;color:var(--ink)}.button{cursor:pointer;font-weight:700}.button:hover,.select:hover{border-color:#98a4b7}.button.active{background:var(--navy);color:#fff;border-color:var(--navy)}input{min-width:220px;flex:1}.select{cursor:pointer}.sortbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.summary{display:flex;align-items:center;justify-content:space-between;margin:15px 2px 9px;color:var(--muted);font-size:14px;gap:10px;flex-wrap:wrap}.summary strong{color:var(--ink)}.panel{overflow:hidden}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:#f7f8fb;color:#46536a;font-size:12px;letter-spacing:.03em;user-select:none}th[data-key]{cursor:pointer}th[data-key]:hover{color:var(--navy)}tbody tr:hover{background:#fffbec}.num{font-variant-numeric:tabular-nums}.name{font-weight:800}.badge{display:inline-block;background:#edf1f7;border-radius:999px;padding:4px 9px;font-size:12px;color:#42506a}.badge.signed{background:#e8f5ed;color:var(--green)}.badge.pending{background:#fff3d4;color:var(--amber)}.link{font-size:12px;font-weight:750;color:#172c4d;text-decoration:none;background:#f5cf41;padding:7px 9px;border-radius:7px}.link:hover{background:#e8bb23}.notice{margin-top:14px;padding:13px 15px;border:1px solid #f0dda0;background:#fff9e6;border-radius:10px;color:#594b20;font-size:13px;line-height:1.7}.foot{color:var(--muted);font-size:12px;margin:14px 2px 30px;line-height:1.75}.foot a{color:#28466f}.empty{padding:32px;text-align:center;color:var(--muted)}@media(max-width:650px){.hero{padding:28px 18px}.wrap{padding:0 10px;margin-top:13px}.toolbar{gap:8px}.group{width:100%}.button{flex:1}.select,input{width:100%;min-width:100%}.summary{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="eyebrow">CTBC BROTHERS · PLAYER DATABASE</div><h1>中信兄弟球員資料庫</h1><p>依球季出賽數排列名單，查背號、守位與季後合約狀態。選擇年度、球員類型或名單狀態，也可搜尋姓名。</p></header>
+<main class="wrap">
+ <section class="toolbar" aria-label="球員篩選">
+  <div class="group" aria-label="賽季"><button class="button active" data-year="2026">2026 賽季</button><button class="button" data-year="2025">2025 賽季</button></div>
+  <div class="group" aria-label="球員類型"><button class="button active" data-type="all">全部球員</button><button class="button" data-type="batter">野手</button><button class="button" data-type="pitcher">投手</button></div>
+  <select class="select" id="statusFilter" aria-label="季後名單狀態"><option value="all">全部名單狀態</option><option value="retained">2027 契約保留</option><option value="signed">已確認簽回</option><option value="pending">季後待確認</option><option value="season2026">2026 球季名單</option></select>
+  <input id="search" type="search" placeholder="搜尋球員姓名、守位或背號" autocomplete="off" aria-label="搜尋球員姓名、守位或背號">
+ </section>
+ <div class="summary"><span id="count"></span><span>預設依所選年度「一軍例行賽出賽數」由多到少</span></div>
+ <section class="panel"><div class="table-scroll"><table><thead><tr><th data-key="number">背號 ↕</th><th data-key="name">球員 ↕</th><th data-key="position">守位 ↕</th><th data-key="status">季後狀態 ↕</th><th data-key="games2026">2026 一軍出賽 ↕</th><th data-key="games2025">2025 一軍出賽 ↕</th><th>官方球員資料</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>沒有符合條件的球員。</div></section>
+ <div class="notice"><strong>資料口徑：</strong>共收錄 88 位 2026 一、二軍名單球員，其中 2027 契約保留、已確認簽回與季後待確認狀態依 2026/11/30 資訊標示；「2026 球季名單」代表該球季出現於名冊，不能視為 2027 現役名單。季後待確認不代表已離隊。出賽數是 2025／2026 一軍例行賽紀錄；二軍出賽不併入此欄，沒有一軍紀錄者顯示「—」，不代表沒有二軍出賽。移動表頭可查看其他排序方式。</div>
+ <p class="foot">名單與背號依 CPBL 公開球員名單（2026/9/12 查核）整理；合約狀態依 2026/11/30 球團公告與媒體報導標示。例行賽出賽數資料：<a href="https://www.lottonavi.com/statistical/cpbl/chinatrust-brothers/" target="_blank" rel="noopener noreferrer">2026 中信兄弟投打數據</a>、<a href="https://www.lottonavi.com/statistical/cpbl/chinatrust-brothers/2025-regular-season/" target="_blank" rel="noopener noreferrer">2025 中信兄弟投打數據</a>。球員詳細資料連至 CPBL 官方進階數據。資料更新：2026/11/30；此頁為非官方球迷工具。</p>
+</main>
+<script>
+// Current offseason status as reported on 2026-11-30. 2026/2025 appearances are first-team regular-season games.
+const players = [
+// 2027 contract retained
+...[
+['林暉盛','投手',12],['魏碩成','投手',14],['王凱程','投手',15],['黃玠瀚','投手',18],['江忠城','投手',20],['李振昌','投手',21],['游竣宥','投手',27],['鄭浩均','投手',33],['鄧朝駿','投手',35],['徐磊','投手',37],['呂昱廷','投手',41],['大瀧幸治','投手',103],['余謙','投手',49],['蔡齊哲','投手',50],['王奕凱','投手',54],['曾品洋','投手',55],['呂彥青','投手',58],['陳琥','投手',62],['黃恩賜','投手',64],['盧孟揚','投手',71],['劉亦智','投手',73],['陳冠穎','投手',81],['伍立辰','投手',83],['錢可倫','投手',84],['張祖恩','投手',91],['吳俊偉','投手',94],['洪晨勛','投手',106],['巫宏威','投手',110],['賴承鍇','投手',111],['石主恩','投手',112]
+].map(([name,position,number])=>({name,position,type:'pitcher',number,status:'retained'})),
+...[
+['林吳晉瑋','捕手',0],['焦子杰','捕手',44],['陳統恩','捕手',48],['高宇杰','捕手',65],['陳九登','捕手',72],
+['張士綸','內野手',4],['楊祥禾','內野手',6],['張仁瑋','內野手',28],['陳俊秀','內野手',29],['蔡琞傑','內野手',38],['王政順','內野手',61],['黃韋盛','內野手',66],['徐紹予','內野手',69],['許基宏','內野手',74],['林瑞鈞','內野手',75],['江坤宇','內野手',90],['岳東華','內野手',98],['王興楷','內野手',102],['吳家畯','內野手',104],['許書誠','內野手',108],
+['曾頌恩','外野手',1],['許庭綸','外野手',13],['詹子賢','外野手',39],['黃鈞麟','外野手',60],['宋晟睿','外野手',88],['施季定華','外野手',89],['岳政華','外野手',92],['林鈞瑋','外野手',105],['王羽飛','外野手',107],['机崇瑋','外野手',109]
+].map(([name,position,number])=>({name,position,type:'batter',number,status:'retained'})),
+// Confirmed signing back after the 2027 protected list
+...[
+['鄭凱文','投手',19],['謝榮豪','投手',79],['張志豪','外野手',7],['林志綱','外野手',47]
+].map(([name,position,number])=>({name,position,type:position==='投手'?'pitcher':'batter',number,status:'signed'})),
+// Omitted from the protected list; the club had not announced a final release as of 2026-11-30
+...[
+['林展樟','投手',11],['陳英睿','投手',25],['陳柏均','投手',56],['馮皓','投手',59],['高秉洋','投手',68],['朱宏樺','投手',101],['胡孟智','捕手',52],['徐博瑋','捕手',97],['王威晨','內野手',9],['黃霆杉','內野手',17],['李聖裕','外野手',2],['劉貴元','外野手',85]
+].map(([name,position,number])=>({name,position,type:position==='投手'?'pitcher':'batter',number,status:'pending'})),
+...[
+['德保拉','投手',46],['羅戈','投手',32],['菲力士','投手',34],['杰克','投手',70],['吳瑞璁','捕手',115],['盧彥祖','外野手',122],['簡子寬','外野手',120],['陳原維','投手',117],['陳子傑','投手',123],['陳聖凱','投手',116],['黃冠倫','內野手',121],['蘇緯達','內野手',96]
+].map(([name,position,number])=>({name,position,type:position==='投手'?'pitcher':'batter',number,status:'season2026'}))
+];
+const games2026={
+// Batters
+'江坤宇':102,'黃韋盛':87,'林瑞鈞':13,'曾頌恩':68,'岳政華':103,'李聖裕':9,'劉貴元':5,'林吳晉瑋':28,'宋晟睿':102,'張仁瑋':103,'陳統恩':18,'黃鈞麟':1,'張士綸':79,'楊祥禾':4,'徐博瑋':1,'許庭綸':44,'陳九登':10,'徐紹予':1,'蔡琞傑':4,'王威晨':100,'許基宏':33,'高宇杰':99,'岳東華':103,'詹子賢':65,'王政順':61,'張志豪':15,'陳俊秀':67,'陳琥':1,
+// Pitchers
+'王凱程':14,'鄭浩均':17,'呂彥青':50,'吳俊偉':15,'王奕凱':1,'羅戈':25,'魏碩成':20,'勝騎士':25,'德保拉':16,'余謙':24,'大瀧幸治':2,'盧孟揚':5,'陳柏均':1,'張祖恩':1,'曾品洋':22,'林暉盛':1,'伍立辰':20,'鄧朝駿':2,'游竣宥':12,'陳冠穎':11,'錢可倫':14,'江忠城':47
+};
+const games2025={
+// Batters
+'吳俊偉':1,'江坤宇':111,'黃韋盛':95,'林志綱':15,'林瑞鈞':2,'曾頌恩':61,'岳政華':85,'林吳晉瑋':14,'宋晟睿':120,'張仁瑋':72,'陳統恩':22,'黃鈞麟':2,'張士綸':2,'楊祥禾':6,'徐博瑋':2,'許庭綸':43,'蔡琞傑':2,'王威晨':96,'許基宏':100,'高宇杰':99,'岳東華':110,'詹子賢':76,'王政順':62,'張志豪':32,'陳俊秀':65,
+// Pitchers
+'王凱程':51,'鄭浩均':11,'呂彥青':42,'吳俊偉':22,'王奕凱':4,'羅戈':25,'魏碩成':11,'勝騎士':4,'德保拉':9,'余謙':1,'盧孟揚':9,'陳柏均':4,'林暉盛':4,'伍立辰':23,'游竣宥':1,'陳冠穎':35,'黃恩賜':28,'江忠城':20,'李振昌':41,'鄭凱文':22,'謝榮豪':35,'陳琥':29,'蔡齊哲':54
+};
+let year=2026,type='all',sortKey='games2026',sortDir=-1;
+const profile=name=>'https://stats.cpbl.com.tw/players?playerName='+encodeURIComponent(name);
+function countFor(p,y){const n=(y===2026?games2026:games2025)[p.name];return n===undefined?null:n}
+function render(){
+ const q=document.querySelector('#search').value.trim().toLocaleLowerCase();
+ const status=document.querySelector('#statusFilter').value;
+ const activeGamesKey='games'+year;
+ let list=players.filter(p=>(type==='all'||p.type===type)&&(status==='all'||p.status===status)&&(!q||`${p.name}${p.position}${p.number}`.toLocaleLowerCase().includes(q)));
+ const key=sortKey==='games'?activeGamesKey:sortKey;
+ list.sort((a,b)=>{let av=key.startsWith('games')?countFor(a,Number(key.slice(5))):a[key],bv=key.startsWith('games')?countFor(b,Number(key.slice(5))):b[key];if(av===null||av===undefined)return bv===null||bv===undefined?a.name.localeCompare(b.name,'zh-Hant'):1;if(bv===null||bv===undefined)return -1;return (typeof av==='number'&&typeof bv==='number'?av-bv:String(av).localeCompare(String(bv),'zh-Hant',{numeric:true}))*sortDir});
+ document.querySelector('#count').innerHTML=`顯示 <strong>${list.length}</strong> 位球員　·　${year} 賽季`;
+ document.querySelectorAll('[data-key^="games"]').forEach(th=>th.textContent=`${th.dataset.key.slice(5)} 一軍出賽 ${sortKey===th.dataset.key?(sortDir===-1?'↓':'↑'):'↕'}`);
+ const tbody=document.querySelector('#rows');tbody.replaceChildren();document.querySelector('#empty').hidden=!!list.length;
+ for(const p of list){const tr=document.createElement('tr');const statusText=p.status==='retained'?'2027 契約保留':p.status==='signed'?'已確認簽回':p.status==='pending'?'季後待確認':'2026 球季名單';const values=[p.number,p.name,p.position,statusText,countFor(p,2026),countFor(p,2025)];
+  values.forEach((value,i)=>{const td=document.createElement('td');if(i===0){td.className='num';td.textContent=value===0?'0':String(value)}else if(i===1){td.className='name';td.textContent=value}else if(i===3){const badge=document.createElement('span');badge.className='badge '+(p.status==='signed'?'signed':p.status==='pending'||p.status==='season2026'?'pending':'');badge.textContent=value;td.appendChild(badge)}else if(i>=4){td.className='num';td.textContent=value===null?'—':String(value)}else td.textContent=value;tr.appendChild(td)});
+  const td=document.createElement('td'),a=document.createElement('a');a.className='link';a.href=profile(p.name);a.target='_blank';a.rel='noopener noreferrer';a.textContent='CPBL 球員頁';td.appendChild(a);tr.appendChild(td);tbody.appendChild(tr)
+ }
+}
+document.querySelectorAll('[data-year]').forEach(b=>b.addEventListener('click',()=>{year=Number(b.dataset.year);sortKey='games'+year;sortDir=-1;document.querySelectorAll('[data-year]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.querySelectorAll('th[data-key]').forEach(th=>th.addEventListener('click',()=>{if(th.dataset.key==='games2026'||th.dataset.key==='games2025'){sortKey=th.dataset.key;if(year!==Number(th.dataset.key.slice(5))){year=Number(th.dataset.key.slice(5));document.querySelectorAll('[data-year]').forEach(x=>x.classList.toggle('active',Number(x.dataset.year)===year))}}else if(sortKey===th.dataset.key)sortDir*=-1;else{sortKey=th.dataset.key;sortDir=1}render()}));
+document.querySelector('#search').addEventListener('input',render);document.querySelector('#statusFilter').addEventListener('change',render);render();
+</script>
+</body></html>
